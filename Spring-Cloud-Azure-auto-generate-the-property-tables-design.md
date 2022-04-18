@@ -11,12 +11,20 @@ Spring Cloud Azure 4.0 GA version has been released, we need to sync the Spring 
 # Goals
 
 1. Delete `default value` column, add a description of the *default value* to the `description` column.
-2. While generating the `.adoc` file, it should also generate the `.md` file that conforms to the MS Docs format.
+2. Generate the Markdown property table that conforms to the MS Docs format.
+3. Update MS Doc when a spring cloud azure release out.
+4. Create a draft pull request, record changes between start and release.
 
 # Project Analysis
 
 [Spring Cloud Azure](https://github.com/microsoft/spring-cloud-azure) project now uses the logic of [Main.java](https://github.com/spring-cloud/spring-cloud-build/blob/main/docs/src/main/java/org/springframework/cloud/internal/Main.java) in [spring-cloud-build](https://github.com/spring-cloud/spring-cloud-build/blob/main/pom.xml#L1128) project to generate the property table. To achieve the above goals, we extend [Main.java](https://github.com/spring-cloud/spring-cloud-build/blob/main/docs/src/main/java/org/springframework/cloud/internal/Main.java).
 
 # Success  Criteria
-1. You can choose the number of columns displayed in the property table, whether to delete the `default value` column.
-2. You can choose the type of generated file, `.md` file or `.adoc` file, or both.
+Should meet the following scenarios：
+* Update MS Doc when spring cloud azure is released 
+
+   When spring cloud azure is released, based on `dependabot`, generate Markdown property table in GitHub action and create pull request to [azure-dev-docs-pr](https://github.com/MicrosoftDocs/azure-dev-docs-pr).
+
+* Record changes between start and release
+
+   Create a branch in [azure-dev-docs-pr](https://github.com/MicrosoftDocs/azure-dev-docs-pr), pull the latest spring cloud azure changes regularly, and generate a Markdown property table for push.
